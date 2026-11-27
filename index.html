@@ -444,9 +444,17 @@ const products = [
     price: "R$ 48,00",
     image: "vestido-curto-rosa.jpeg",
     colors: [
-      { name: "rosa", code: "#FFC0CB" },
-      { name: "amarelo", code: "#FDFD96" }
-    ],
+  {
+    name: "rosa",
+    code: "#FFC0CB",
+    image: "blusa-rosa.jpeg"
+  },
+  {
+    name: "amarelo",
+    code: "#FDFD96",
+    image: "blusa-amarela.jpeg"
+  }
+],
     sizes: [ "TAM.ÚNICO" ]
   },
   {
@@ -599,11 +607,16 @@ function openProduct(product) {
     }
 
     button.onclick = () => {
-      colors.querySelectorAll(".color-option").forEach(b =>
-        b.classList.remove("selected")
-      );
-      button.classList.add("selected");
-    };
+  colors.querySelectorAll(".color-option").forEach(b =>
+    b.classList.remove("selected")
+  );
+
+  button.classList.add("selected");
+
+  if (color.image) {
+    document.getElementById("detailImage").src = color.image;
+  }
+};
 
     colors.appendChild(button);
   });
